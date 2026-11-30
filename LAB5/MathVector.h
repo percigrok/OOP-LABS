@@ -74,3 +74,26 @@ public:
         }
         totalBytes += capacity * sizeof(T);
     }
+
+    /** @brief Оператор присваивания (глубокое копирование буфера) */
+    MathVector& operator=(const MathVector& other) {
+        if (this != &other) {
+            T* fresh = new T[other.capacity];
+            for (std::size_t i = 0; i < other.size; i++) {
+                fresh[i] = other.data[i];
+            }
+            totalBytes -= capacity * sizeof(T);
+            delete[] data;
+            data = fresh;
+            size = other.size;
+            capacity = other.capacity;
+            totalBytes += capacity * sizeof(T);
+        }
+        return *this;
+    }
+
+    /** @brief Деструктор освобождает буфер */
+    ~MathVector() {
+        totalBytes -= capacity * sizeof(T);
+        delete[] data;
+    }
