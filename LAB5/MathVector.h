@@ -14,3 +14,12 @@ template <typename T>
 struct Accumulator {
     using type = T;
 };
+
+/**
+ * @struct Accumulator<double>
+ * @brief Полная специализация для double: сумма считается в long double (точнее)
+ */
+template <>
+struct Accumulator<double> {
+    using type = long double;
+};
