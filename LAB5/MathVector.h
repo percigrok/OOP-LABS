@@ -23,3 +23,35 @@ template <>
 struct Accumulator<double> {
     using type = long double;
 };
+
+/**
+ * @class MathVector
+ * @brief Динамический массив координат
+ * @tparam T Тип элементов (только арифметические)
+ * @tparam InitialCapacity Нетиповой параметр: начальный размер буфера
+ */
+template <typename T, std::size_t InitialCapacity>
+class MathVector {
+    static_assert(std::is_arithmetic<T>::value, "MathVector: T должен быть арифметическим типом");
+    static_assert(InitialCapacity > 0, "MathVector: InitialCapacity должен быть больше 0");
+
+    using Acc = typename Accumulator<T>::type;
+
+    T* data;                         ///< Динамический буфер
+    std::size_t size;                ///< Сколько элементов сейчас
+    std::size_t capacity;            ///< Размер буфера
+    static std::size_t totalBytes;   ///< Байты, выделенные всеми векторами типа T
+
+    /** @brief Удвоить буфер, сохранив элементы */
+    void grow() {
+        std::size_t newCapacity = capacity * 2;
+        T* fresh = new T[newCapacity];
+        for (std::size_t i = 0; i < size; i++) {
+            fresh[i] = data[i];
+        }
+        totalBytes -= capacity * sizeof(T);
+        delete[] data;
+        data = fresh;
+        capacity = newCapacity;
+        totalBytes += capacity * sizeof(T);
+    }
