@@ -97,3 +97,32 @@ public:
         totalBytes -= capacity * sizeof(T);
         delete[] data;
     }
+
+     /** @brief Добавить элемент в конец */
+    void pushBack(T value) {
+        if (size == capacity) {
+            grow();
+        }
+        data[size++] = value;
+    }
+
+    std::size_t getSize() const {
+        return size;
+    }
+
+    T get(std::size_t i) const {
+        return data[i];
+    }
+
+    /** @brief Сложение векторов покомпонентно */
+    MathVector operator+(const MathVector& other) const {
+        if (size != other.size) {
+            std::cout << "Ошибка: размеры векторов не совпадают\n";
+            return *this;
+        }
+        MathVector result;
+        for (std::size_t i = 0; i < size; i++) {
+            result.pushBack(data[i] + other.data[i]);
+        }
+        return result;
+    }
