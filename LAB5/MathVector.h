@@ -126,3 +126,29 @@ public:
         }
         return result;
     }
+
+     /** @brief Вычитание векторов покомпонентно */
+    MathVector operator-(const MathVector& other) const {
+        if (size != other.size) {
+            std::cout << "Ошибка: размеры векторов не совпадают\n";
+            return *this;
+        }
+        MathVector result;
+        for (std::size_t i = 0; i < size; i++) {
+            result.pushBack(data[i] - other.data[i]);
+        }
+        return result;
+    }
+
+    /** @brief Скалярное произведение */
+    Acc dot(const MathVector& other) const {
+        Acc sum = 0;
+        if (size != other.size) {
+            std::cout << "Ошибка: размеры векторов не совпадают\n";
+            return sum;
+        }
+        for (std::size_t i = 0; i < size; i++) {
+            sum += static_cast<Acc>(data[i]) * other.data[i];
+        }
+        return sum;
+    }
