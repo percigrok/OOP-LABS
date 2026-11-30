@@ -152,3 +152,29 @@ public:
         }
         return sum;
     }
+
+    /** @brief Сколько байт выделено всеми векторами типа T */
+    static std::size_t getTotalBytes() {
+        return totalBytes;
+    }
+};
+
+template <typename T, std::size_t InitialCapacity>
+std::size_t MathVector<T, InitialCapacity>::totalBytes = 0;
+
+/**
+ * @brief Дружественная шаблонная функция: печатает служебные данные
+ */
+template <typename U, std::size_t C>
+void debugInfo(const MathVector<U, C>& v) {
+    std::cout << "размер: " << v.size << ", ёмкость: " << v.capacity
+              << ", байт: " << v.capacity * sizeof(U) << "\n";
+}
+
+/**
+ * @brief Общая печать значения
+ */
+template <typename T>
+void printValue(const T& value) {
+    std::cout << value;
+}
