@@ -55,3 +55,22 @@ class MathVector {
         capacity = newCapacity;
         totalBytes += capacity * sizeof(T);
     }
+
+    /** @brief Дружественная шаблонная функция: видит приватные поля */
+    template <typename U, std::size_t C2>
+    friend void debugInfo(const MathVector<U, C2>& v);
+
+public:
+    /** @brief Конструктор по умолчанию: буфер InitialCapacity */
+    MathVector() : data(new T[InitialCapacity]), size(0), capacity(InitialCapacity) {
+        totalBytes += capacity * sizeof(T);
+    }
+
+    /** @brief Копирующий конструктор (глубокое копирование буфера) */
+    MathVector(const MathVector& other)
+        : data(new T[other.capacity]), size(other.size), capacity(other.capacity) {
+        for (std::size_t i = 0; i < size; i++) {
+            data[i] = other.data[i];
+        }
+        totalBytes += capacity * sizeof(T);
+    }
