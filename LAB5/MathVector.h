@@ -178,3 +178,29 @@ template <typename T>
 void printValue(const T& value) {
     std::cout << value;
 }
+
+/**
+ * @brief Явная специализация printValue для double: два знака после запятой
+ */
+template <>
+inline void printValue<double>(const double& value) {
+    std::cout << std::fixed << std::setprecision(2) << value
+              << std::defaultfloat << std::setprecision(6);
+}
+
+/**
+ * @brief Печать вектора в скобках
+ */
+template <typename T, std::size_t C>
+void printVector(const MathVector<T, C>& v) {
+    std::cout << "(";
+    for (std::size_t i = 0; i < v.getSize(); i++) {
+        printValue(v.get(i));
+        if (i + 1 < v.getSize()) {
+            std::cout << ", ";
+        }
+    }
+    std::cout << ")\n";
+}
+
+#endif // MATH_VECTOR_H
